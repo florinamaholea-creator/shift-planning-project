@@ -19,10 +19,15 @@ A shift management app where:
 
 ## MVP features (Must have)
 
-- Login screen
-- Schedule overview (everyone can see who works when)
-- Approval process for leave and shift change requests
-- Manager can edit the approved schedule
+- Login screen and role-based permissions
+- Weekly schedule overview
+- Employee leave requests (holiday, sick leave, day off) and shift change requests
+- Manager approval and rejection of requests
+- Automatic validation of scheduling rules
+- Basic staff coverage validation
+
+**The proof of concept covers Sprint 1:** login, roles, weekly schedule, manager editing, rule checks and coverage checks.
+Requests and approvals are planned for Sprint 2.
 
 More detail on scope and priorities is in [docs/plan.md](docs/plan.md).
 
@@ -36,35 +41,49 @@ More detail on scope and priorities is in [docs/plan.md](docs/plan.md).
 
 ## Scheduling rules
 
-1. An employee cannot work two consecutive shifts.
-2. An employee must have at least one day off after six consecutive working days.
-3. Only the manager can directly edit the schedule.
-4. All employees can view the full schedule.
+The business rules (BR-01 to BR-07) and their status are in [docs/business-rules.md](docs/business-rules.md).
 
 ## Running the prototype
 
-The prototype is a small Python script that shows the core logic (shifts, rules, approvals). It uses only standard Python, with nothing to install.
+You need Python 3. Install it from [python.org](https://www.python.org/downloads/) if you do not have it.
+Download or clone this repository, then open a terminal in the `prototype` folder.
 
-1. Install Python 3 from [python.org](https://www.python.org/downloads/) if you do not have it.
-2. Download or clone this repository.
-3. Open a terminal in the `prototype` folder and run:
+### The web app (Flask)
+
+```
+pip install flask
+python app.py
+```
+
+Then open http://127.0.0.1:5000 in your browser.
+
+Test users: **Ana (manager)**, Bogdan, Carla, Dan, Elena. Password for all: `1234`.
+The manager can edit shifts. Employees can only view the schedule.
+There is no database, so changes reset when the app restarts.
+
+### The scheduling logic only
 
 ```
 python shifts.py
 ```
 
-It prints a weekly schedule, checks the rules, and walks through a leave request being approved.
+It prints a weekly schedule, checks the rules, and walks through a leave request being approved. No installation needed.
 
 ## Repository structure
 
 ```
 shift-planning-project/
-├── README.md            this file
+├── README.md                    this file
 ├── docs/
-│   ├── problem.md       business context, current situation, objectives, users
-│   └── plan.md          scope, MoSCoW priorities, timeline, data model
-└── prototype/
-    └── shifts.py        Python prototype of the scheduling logic
+│   ├── problem.md               business context, current situation, objectives, users
+│   ├── plan.md                  scope, MoSCoW priorities, timeline, data model
+│   ├── business-rules.md        business rules BR-01 to BR-07 and their status
+│   └── Sprint1_test_results.md  Sprint 1 test steps and results
+├── prototype/
+│   ├── shifts.py                scheduling logic (employees, shifts, rules)
+│   └── app.py                   Flask web app built on shifts.py
+└── screenshots/
+    └── sprint1/                 test evidence, one screenshot per step
 ```
 
 ## Project management
@@ -73,9 +92,11 @@ Tasks, sprints and progress are tracked in **Jira**. This repository holds the d
 
 ## Team
 
-| Name        | Role                          |
-|-------------|-------------------------------|
-| [Name]      | Project manager / Scrum master |
-| [Name]      | Business analyst              |
-| [Name]      | Developer                     |
-| [Name]      | Tester / documentation        |
+We work in Scrum. Everyone contributes to development, testing and documentation.
+
+| Name      | Scrum role    | Main focus                                   |
+|-----------|---------------|----------------------------------------------|
+| Katarzyna | Scrum Master  | Jira: project plan, backlog and sprints      |
+| Maria     | Product Owner | Business problem, users and objectives       |
+| Florina   | Developer     | Prototype (`shifts.py`, `app.py`) and README |
+| Sonia     | Developer     | Video and documentation                      |
