@@ -3,38 +3,40 @@
 ## Scope
 
 The project covers the planning of a shift management app for the coffee shop and a small prototype of its core logic.
-The prototype shows how shifts, rules and approvals work. It is not a finished product.
+The prototype is a small Flask web app that shows how shifts and rules work. Approvals are planned for Sprint 2. It is not a finished product.
 
 **In scope:** schedule overview, leave and shift change requests, manager approval, manager editing, rule checks.
 **Out of scope for now:** see "Won't have" below.
 
 ## Feature prioritisation (MoSCoW)
 
-### Must have (MVP)
+> **The proof of concept covers Sprint 1:** login, role-based permissions, weekly schedule, manager editing, rule checks and coverage checks.
+> **Requests, approvals and BR-07 (no shifts during approved leave) are planned for Sprint 2.**
+> Business rules: see [business-rules.md](business-rules.md).
 
-- Login screen
-- Schedule overview (preview)
-- Approval process for leave and shift change requests
-- Edit process (manager edits the approved schedule)
+### Must have
+
+- Login screen and role-based permissions
+- Weekly schedule overview
+- Employee leave requests (holiday, sick leave, day off) and shift change requests
+- Manager approval and rejection of requests
+- Automatic validation of scheduling rules
+- Basic staff coverage validation
 
 ### Should have
 
-> *Suggestions for the team to confirm.*
-
-- Automatic rule checks when the schedule is built or edited (no consecutive shifts, day off after six working days)
-- Leave and absence requests: holiday, sick leave, day off
-- Emergency shift change requests from employees
-- Monthly working hours per employee, visible to the manager
+- Emergency shift change requests
+- Monthly working hours per employee
+- Tracking the status of submitted requests
 - Bank holidays marked in the calendar
 
-### Could have (nice to have)
+### Could have
 
-- Tracking the status of leave requests
-- Notifications about new or changed schedules (email, or in-app on mobile)
+- Email and in-app notifications
+- Schedule change history
+- Employee shift preferences
 
 ### Won't have (for now)
-
-> *Suggestions for the team to confirm.*
 
 - Payroll or salary calculation
 - Integration with the cash register or sales data
